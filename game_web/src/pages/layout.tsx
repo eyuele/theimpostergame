@@ -47,6 +47,18 @@ export default function Layout() {
             <header className="top-bar">
                 <div className="bar-container">
                     <h3>{site_name}</h3>
+
+                    <nav className="navs">
+                        <ul>
+                            {navs.map(n => (
+                                <div key={n}>
+                                    <NavLink key={n} onClick={handleHidden} className={"nav-li"} to={`/${n}`}>
+                                        {n}
+                                    </NavLink>
+                                </div>
+                            ))}
+                        </ul>
+                    </nav>
                     <div className="player-detail">
                         <img className="pfp-img" src={`/pfp/${user.avatar_url}.webp`} />
 
@@ -54,7 +66,6 @@ export default function Layout() {
 
                         <img className="name-bage" src={`/badges/badge_${badge}.gif`} />
                     </div>
-
                     <div className="hamburger-menu" onClick={handleHidden}>
                         <span></span>
                         <span></span>
@@ -65,7 +76,7 @@ export default function Layout() {
             {!ishidden && (
                 <nav className="navigation">
                     <div onClick={handleHidden} className={`back-cover ${ishidden ? `hidden` : "active"}`}></div>
-                    <div className="navigation-container">
+                    <nav className="navigation-container">
                         <ul>
                             {navs.map(n => (
                                 <div key={n}>
@@ -81,7 +92,7 @@ export default function Layout() {
                             </button>
                             <span className="divider-purple"></span>
                         </ul>
-                    </div>
+                    </nav>
                 </nav>
             )}
             <main>
