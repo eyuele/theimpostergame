@@ -3,7 +3,6 @@
     width: 100%;
     display: flex;
     position: relative;
-
     flex-direction: column;
     align-items: center;
     letter-spacing: 0.1em;
@@ -13,6 +12,7 @@
         font-family: "Times New Roman", Times, serif;
         letter-spacing: 0.1em;
     }
+
     .top-bar {
         width: 100%;
         position: sticky;
@@ -23,61 +23,78 @@
         display: flex;
         justify-content: center;
         padding: 10px;
-        border-bottom: 1px solid var(--accent-border);
+        border-bottom: 1px solid var(--border);
         align-items: center;
+
         .bar-container {
             width: 100%;
-            max-width: 90em;
+            max-width: 110em;
             display: flex;
             align-items: center;
-
             justify-content: space-between;
             transition: 0.5s;
 
+            .navs {
+                ul {
+                    display: flex;
+                    gap: 1em;
+                    padding: 1em;
+                }
+            }
+
             h3 {
                 text-transform: uppercase;
+                color: var(--text);
             }
+
             .player-detail {
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 0.5em;
-                border: 1px solid var(--accent-border);
+                border: 1px solid var(--border-strong);
                 border-radius: 50px;
-                padding: 5px 5px;
-                background: var(--bg);
+                padding: 5px;
+                background: var(--card);
                 max-width: 13em;
                 width: 100%;
+
                 p {
                     text-transform: uppercase;
                     font-size: clamp(0.875rem, 0.5rem + 1vw, 1rem);
-
+                    color: var(--text-soft);
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
                 }
+
                 .pfp-img {
                     height: 100%;
                     width: 50px;
                 }
+
                 .name-bage {
                     width: 50px;
                     height: 40px;
                 }
             }
-            .hamburger-menu {
-                display: flex;
-                flex-direction: column;
-                gap: 0.5em;
-                cursor: pointer;
-                span {
-                    width: 1.8em;
-                    height: 0.2em;
-                    background: var(--accent);
-                }
-            }
         }
     }
+
+    .bar-container .hamburger-menu {
+        display: none;
+        gap: 0.5em;
+        cursor: pointer;
+    }
+
+    .bar-container .hamburger-menu span {
+        display: block;
+        width: 1.8em;
+        height: 0.2em;
+        background: var(--text);
+        border-radius: 2px;
+    }
+
     .navigation {
         position: absolute;
         display: flex;
@@ -86,19 +103,17 @@
         justify-content: center;
         height: 100vh;
         width: 100%;
-
         top: 0;
         left: 0;
         padding: 1em;
-
         transition: 0.25s;
         animation: right-to-left 0.35s ease-in-out forwards;
-        z-index: 1;
+        z-index: 300;
+
         .navigation-container {
             z-index: 700;
-
-            background: var(--bg-2);
-            border: 1px solid var(--accent-border);
+            background: var(--card);
+            border: 1px solid var(--border-strong);
             backdrop-filter: blur(10px);
             width: 100%;
             max-width: 40em;
@@ -108,6 +123,7 @@
             justify-content: center;
             align-items: center;
             padding: 2em;
+
             ul {
                 display: flex;
                 width: 100%;
@@ -117,6 +133,7 @@
                     display: flex;
                     flex-direction: column;
                     width: 100%;
+
                     .nav-li {
                         display: flex;
                         align-items: center;
@@ -125,18 +142,18 @@
                         width: 100%;
                         text-decoration: none;
                         color: var(--text);
-                        width: 100%;
                         text-transform: uppercase;
-
                         transition: 0.35s;
                     }
+
                     .nav-li:hover + .divider-purple {
-                        background: linear-gradient(to right, transparent, var(--color-cyan), transparent);
+                        background: linear-gradient(to right, transparent, var(--purple), transparent);
                         animation: flowOutward 0.35s ease-out both;
                         transform-origin: left center;
                     }
+
                     .nav-li:hover {
-                        color: var(--color-cyan);
+                        color: var(--purple);
                     }
                 }
 
@@ -150,16 +167,17 @@
                     padding: 1rem;
                     background: transparent;
                     border: none;
-                    color: var(--accent-border);
+                    color: var(--text-muted);
                     cursor: pointer;
                     transition: 0.35s;
                 }
+
                 .loggout-btn:hover {
-                    color: var(--color-magenta);
+                    color: var(--gold);
                 }
 
                 .loggout-btn:hover + .divider-purple {
-                    background: linear-gradient(to right, transparent, var(--color-magenta), transparent);
+                    background: linear-gradient(to right, transparent, var(--gold), transparent);
                     animation: flowOutward 0.35s ease-out both;
                     transform-origin: left center;
                 }
@@ -176,6 +194,7 @@
         transform: translateX(0%);
     }
 }
+
 @keyframes flowOutward {
     0% {
         transform: scaleX(0);
@@ -184,6 +203,7 @@
         transform: scaleX(1);
     }
 }
+
 main {
     width: 100%;
     flex-grow: 1;
@@ -192,12 +212,17 @@ main {
     align-items: center;
 }
 
-@media (width<=760px) {
-    .top-bar {
-        .bar-container {
-            h3 {
-                display: none;
-            }
-        }
+@media (max-width: 760px) {
+    .top-bar .bar-container h3 {
+        display: none;
+    }
+
+    .layout-container .bar-container .hamburger-menu {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navs {
+        display: none;
     }
 }

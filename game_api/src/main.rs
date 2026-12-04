@@ -1,4 +1,4 @@
-use std::env;
+use std::{env, process::Command};
 
 use axum::{
     Router,
@@ -23,11 +23,23 @@ use crate::api::{auth_middleware, dbhandler, game_utils, userauth};
 
 mod test;
 
+fn clear_terminal() {
+    if cfg!(target_os = "windows") {
+        Command::new("cmd")
+            .args(["/c", "cls"])
+            .status()
+            .expect("Failed to clear terminal");
+    } else {
+        Command::new("clear")
+            .status()
+            .expect("Failed to clear terminal");
+    }
+}
+
 #[tokio::main]
 async fn main() {
     dotenv().ok();
 
-    println!("Hello, world!");
     let dburl = env::var("DB_URL").expect("failed to read");
 
     let pool = PgPoolOptions::new()
@@ -41,6 +53,9 @@ async fn main() {
 
     dbhandler::player_table_handler(&pool).await;
     dbhandler::player_status_table_handler(&pool).await;
+
+    clear_terminal();
+    println!("Server Starting...");
 
     let store = PostgresStore::new(pool.clone());
     store

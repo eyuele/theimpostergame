@@ -10,53 +10,31 @@
 :root {
     color-scheme: dark;
 
-    /* Deep atmospheric surfaces */
-    --color-void: #070312;
-    --color-midnight: #140829;
-    --color-panel: rgba(24, 9, 48, 0.86);
-    --color-panel-solid: #1b0a38;
-
-    /* High-contrast text & borders */
-    --color-text: #fbf6ff;
-    --color-muted: #d8c4f5;
-    --color-purple: #c85aff;
-    --color-purple-deep: #8c1aff;
-    --color-purple-glow: rgba(200, 90, 255, 0.65);
-    --color-purple-wash: rgba(141, 26, 255, 0.49);
-
-    /* Vivid role & state accents */
-    --color-cyan: #00f7ff;
-    --color-magenta: #ff0051;
-    --color-green: #2bff75;
-    --color-red: #ff2a4b;
-    --color-teal: #00e5cc;
-    --color-gold: #ffbe1a;
-
-    /* Borders, overlays & shadows */
-    --color-border: rgba(208, 115, 255, 0.68);
-    --color-border-subtle: rgba(185, 125, 255, 0.28);
-    --color-social-wash: rgba(200, 90, 255, 0.2);
-    --color-overlay: rgba(12, 4, 26, 0.58);
-    --color-scrim: rgba(6, 2, 14, 0.45);
-    --color-shadow: rgba(0, 0, 0, 0.75);
-    --color-shadow-soft: rgba(0, 0, 0, 0.45);
-
-    /* Semantic aliases */
-    --text: var(--color-text);
-    --text-h: var(--color-muted);
-    --bg: var(--color-void);
-    --bg-2: var(--color-panel);
-    --border: var(--color-border-subtle);
-    --code-bg: var(--color-midnight);
-    --accent: var(--color-purple);
-    --accent-bg: var(--color-purple-wash);
-    --accent-border: var(--color-border);
-    --social-bg: var(--color-social-wash);
-    --shadow: var(--color-shadow) 0 12px 28px -4px, var(--color-shadow-soft) 0 4px 10px -2px;
-
     @media (max-width: 1024px) {
         font-size: 16px;
     }
+}
+
+:root {
+    --bg: #0c0914;
+    --bg-bar: #100b19;
+    --card: #16101f;
+    --highlight: #1f1730;
+    --chip: #2a1f4a;
+    --border: #2e2342;
+    --border-strong: #3a2d55;
+    --text: #f1ecfa;
+    --text-soft: #cfc6e2;
+    --text-muted: #aa9fc0;
+    --purple: #a78bfa;
+    --purple-strong: #7c3aed;
+    --gold: #f5c451;
+    --green: #4ade80;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-soft);
 }
 
 #social .button-icon {
@@ -84,7 +62,7 @@ input:-webkit-autofill:active {
     display: flex;
     flex-direction: column;
 
-    background: linear-gradient(var(--color-overlay), var(--color-void)), url("/background.webp");
+    background: var(--bg);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;

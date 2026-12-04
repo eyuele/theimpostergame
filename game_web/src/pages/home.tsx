@@ -49,16 +49,33 @@ export default function Home() {
                     <div className="card-container"></div>
                 </div>
             </section>
-            <section className="play-btn-container">
-                <div className="card-container">
-                    <div className="card">
-                        <div>
-                            <h2>{textMainValue}</h2>
-                            <p>{TextSubValue} </p>
+            <section className="hero">
+                <div className="hero-container">
+                    <div className="left-hero">
+                        <div className="top-text">
+                            <p>SAME FRIENDS</p>
+                            {"\u2726"}
+                            <p>DIFFERENT LIES</p>
+                            {"\u2726"}
+                            <p>GREATER FUN</p>
                         </div>
-                        <NavLink className={"nav-li"} to={"/play"}>
-                            Join The Investigation
-                        </NavLink>
+
+                        <h2>{textMainValue}</h2>
+                        <p>{TextSubValue} </p>
+                        <div className="btn">
+                            <NavLink className={"nav-li"} to={"/play"}>
+                                play
+                            </NavLink>
+                            <NavLink className={"nav-li"} to={"/imphow"}>
+                                how to play
+                            </NavLink>
+                        </div>
+                        <p className="bottom-text">3 to 8 players per room</p>
+                    </div>
+                    <div className="right-hero">
+                        <img src="../../../public/pfp/pfp_3.webp" alt="img1" className="imgs" />
+                        <img src="../../../public/pfp/pfp_18.webp" alt="img2" className="imgs" />
+                        <img src="../../../public/pfp/pfp_46.webp" alt="img3" className="imgs" />
                     </div>
                 </div>
             </section>
